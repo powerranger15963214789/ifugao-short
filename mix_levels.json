@@ -1,0 +1,9 @@
+{
+ "voice_gated_rms_dbfs": -20.49,
+ "voice_peak_dbfs": -2.42,
+ "music_vs_voice_db": -6.02,
+ "sfx_vs_voice_db": -6.02,
+ "sfx_peak_vs_voice_peak": 0.275,
+ "mix_peak_dbfs": -2.01,
+ "duration_s": 98.821
+}

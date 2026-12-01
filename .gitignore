@@ -1,0 +1,6 @@
+frames/
+out/
+stills/
+work/
+node_modules/
+*.part
