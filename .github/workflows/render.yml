@@ -14,7 +14,8 @@ jobs:
           node-version: '22'
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg python3-pip
       - run: pip3 install numpy pillow
-      - run: npm i -g playwright && npx playwright install chromium --with-deps
+      - run: npm init -y && npm i playwright
+      - run: npx playwright install chromium --with-deps
       - run: ./short.sh timing
       - run: ./short.sh render
       - run: ./short.sh finish "Hagdang Umakyat sa Bundok"

@@ -39,7 +39,7 @@ const srv = http.createServer((q, s) => {
   s.writeHead(200, { 'Content-Type': 'text/javascript' }); fs.createReadStream(p).pipe(s);
 }).listen(0);
 await new Promise((r) => srv.on('listening', r));
-const b = await chromium.launch({ executablePath: '/data/data/com.termux/files/usr/bin/chromium-browser', args: ['--no-sandbox'] }); const pg = await b.newPage({ viewport: { width: 2100, height: 1200 } });
+const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 2100, height: 1200 } });
 let errs = 0;
 pg.on('console', (m) => { console.log('PAGE', m.text()); if (m.text().startsWith('ERR')) errs++; });
 pg.on('pageerror', (e) => { console.log('ERR', e.message); errs++; });

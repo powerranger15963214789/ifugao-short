@@ -30,8 +30,8 @@ const srv = http.createServer((q, s) => {
 }).listen(0);
 await new Promise((r) => srv.on('listening', r));
 
-const ARGS = ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'];
-const browser = await chromium.launch({ executablePath: '/data/data/com.termux/files/usr/bin/chromium-browser', args: ARGS });
+const ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
+const browser = await chromium.launch({ args: ARGS });
 const W = Math.max(1, Math.min(+process.env.WORKERS || 1, os.cpus().length, total));
 
 async function openPage() {
