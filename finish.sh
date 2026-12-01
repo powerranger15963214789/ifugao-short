@@ -33,11 +33,11 @@ ffmpeg -v error -y -framerate $FPS -i frames/f%04d.jpg -i mix.wav -map 0:v:0 -ma
 Q=out/qa.txt; FAIL=0; : > "$Q"
 say() { echo "$*" | tee -a "$Q"; }
 IFS=x read -r W H < <(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x "$F")
-VD=$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 "$F")
-AD=$(ffprobe -v error -show_entries format=duration -of csv=p=0 mix_raw.wav)
+VD=$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 "$F" | tr -d '\r\n, ' | cut -d, -f1)
+AD=$(ffprobe -v error -show_entries format=duration -of csv=p=0 mix_raw.wav | tr -d '\r\n, ' | cut -d, -f1)
 say "file        $F"
 say "size        ${W}x${H}  $( [ "$W$H" = "10801920" ] && echo OK || { echo FAIL; FAIL=1; } )"
-DOK=$(python3 -c "print('OK' if abs($VD-$AD) <= 1.5/$FPS else 'FAIL')"); [ "$DOK" = OK ] || FAIL=1
+DOK=$(python3 -c "vd=float('$VD'); ad=float('$AD'); print('OK' if abs(vd-ad) <= 1.5/$FPS else 'FAIL')"); [ "$DOK" = OK ] || FAIL=1
 say "duration    video ${VD}s  voice ${AD}s  $DOK"
 FRZ=$(ffmpeg -i "$F" -vf "freezedetect=n=0.0005:d=0.4,blackdetect=d=0.05" -an -f null - 2>&1 | grep -oE "(freeze|black)_start: ?[0-9.]+" || true)
 if [ -z "$FRZ" ]; then say "freeze/black none  OK"; else say "freeze/black FAIL:"; say "$FRZ"; FAIL=1; fi

@@ -20,8 +20,10 @@ jobs:
       - run: ./short.sh render
       - run: ./short.sh finish "Hagdang Umakyat sa Bundok"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: hagdang-umakyat-sa-bundok
+          if-no-files-found: warn
           path: |
             out/*.mp4
             out/qa.txt
